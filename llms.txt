@@ -1,0 +1,21 @@
+# Roblox Grow a Garden Mutation & Crop Value Calculator (2026)
+
+> Free online Roblox Grow a Garden Sheckles calculator across 18+ crops, 3 variants (Normal 1x, Gold 20x, Rainbow 50x), and 14 stackable mutations up to Voidtouched (135x), plus a Win/Fair/Lose trade checker.
+
+- English: https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/
+- Simplified Chinese (中文版): https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/zh/
+- Spanish (Español): https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/es/
+- Portuguese (Português): https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/pt/
+- Japanese (日本語): https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/ja/
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/all-mutations-multipliers.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/best-high-value-crops.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/candy-blossom-value-calculator.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/bone-blossom-value-calculator.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/moon-blossom-value-calculator.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/dragon-pepper-value-calculator.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/sunflower-value-calculator.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/beanstalk-value-calculator.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/voidtouched-mutation-calculator.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/shocked-celestial-disco-combo.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/trade-value-win-fair-lose-guide.html
+- https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/weight-scaling-formula-explained.html

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA" />
+  <meta name="msvalidate.01" content="40AD2C5222BC55C112F1538C1C261D9F" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox Grow a Garden 计算器 — 突变倍率叠加、作物估值与交易胜负判定</title>
+  <meta name="description" content="免费在线 Roblox Grow a Garden 作物价值与突变倍率计算器：覆盖 Candy Blossom、Bone Blossom 等 18 种高价作物，支持 Rainbow(50x)、Shocked(100x)、Celestial(120x)、Disco(125x)、Voidtouched(135x) 叠加计算与 Win/Fair/Lose 交易评估。">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/zh/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/">
+  <link rel="alternate" hreflang="es" href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/es/">
+  <link rel="alternate" hreflang="pt" href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/pt/">
+  <link rel="alternate" hreflang="ja" href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/">
+  <meta property="og:title" content="Roblox Grow a Garden 计算器 — 突变倍率叠加、作物估值与交易胜负判定">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/assets/og-image.png">
+  <link rel="stylesheet" href="../style.css">
+<style data-matrix-css="1">
+@media (max-width: 760px) {
+  .ad-banner-728 { max-width: 100% !important; overflow-x: auto !important; justify-content: flex-start !important; -webkit-overflow-scrolling: touch; }
+  .ad-banner-728 iframe { flex-shrink: 0; }
+}
+.matrix-family-card { margin: 22px auto 16px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(148,163,184,0.28); background: rgba(15,23,42,0.06); }
+.matrix-family-card h2 { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.35; }
+.matrix-family-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.matrix-family-links a { display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.08); color: inherit; transition: transform .15s ease, border-color .15s ease; }
+.matrix-family-links a:hover { transform: translateY(-1px); border-color: rgba(56,189,248,0.75); }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">🌱 Grow a Garden 计算器 <span class="badge">中文版</span></a>
+      <nav class="nav">
+        <a href="../index.html">EN</a>
+        <a href="../es/index.html">ES</a>
+        <a href="../pt/index.html">PT</a>
+        <a href="../ja/index.html">JA</a>
+        <a href="../zh/index.html" class="active">中文</a>
+        <a href="../all-mutations-multipliers.html">突变倍率表</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="ad-banner-728" aria-label="Advertisement" style="width:100%;max-width:740px;margin:0 auto 14px;min-height:90px;display:flex;justify-content:center;align-items:center;overflow:hidden;">
+      <script>
+        atOptions = {
+          'key' : '58e7ec0127e7b1b1457c7a83a70e2176',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/58e7ec0127e7b1b1457c7a83a70e2176"></script>
+    </div>
+    <section class="shell">
+      <h1>Roblox Grow a Garden 突变倍率与作物估值计算器</h1>
+      <p class="bluf"><strong>本免费计算器支持 18 种热门作物、3 种生长变体（Normal 1x / Gold 20x / Rainbow 50x）与 14 种可叠加环境突变（最高 Voidtouched 135x、Disco 125x、Celestial 120x、Shocked 100x），按官方重量平方公式实时算出 Sheckles 价值并内置 Win/Fair/Lose 交易判定。</strong></p>
+      <div class="grid-2">
+        <div class="panel">
+          <h2>1. 选择作物、重量与叠加突变</h2>
+          <div style="margin-bottom:12px;"><label class="lbl" for="cropSelect">选择作物</label><select id="cropSelect"></select></div>
+          <div class="row-2">
+            <div><label class="lbl" for="weightInput">作物重量 (kg)</label><input type="number" id="weightInput" step="0.1" min="0.1" value="12"></div>
+            <div><label class="lbl" for="qtyInput">数量</label><input type="number" id="qtyInput" step="1" min="1" value="1"></div>
+          </div>
+          <label class="lbl">生长变体（乘算）</label>
+          <div class="var-row">
+            <button type="button" class="vbtn" data-mult="1">普通 Normal (1x)</button>
+            <button type="button" class="vbtn" data-mult="20">✨ 黄金 Gold (20x)</button>
+            <button type="button" class="vbtn active" data-mult="50">🌈 彩虹 Rainbow (50x)</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <label class="lbl" style="margin:0;">环境突变（叠加加算）</label>
+            <div style="display:flex;gap:6px;"><button type="button" class="btn-mini" id="btnMaxStack">⚡ 一键满配</button><button type="button" class="btn-mini" id="btnClearMuts">清空</button></div>
+          </div>
+          <div class="mut-grid" id="mutGrid"></div>
+        </div>
+        <div class="panel">
+          <h2>2. 精确 Sheckles 估值与交易判定</h2>
+          <div class="result-big">
+            <div class="res-lbl">预估作物价值</div>
+            <div class="res-val" id="finalVal">17.6B Sheckles</div>
+            <div class="res-sub" id="multSub">Variant 50x × Env 220x</div>
+          </div>
+          <div class="trade-box">
+            <label class="lbl" for="theirVal">输入对方出价 (Sheckles) 判定赚/平/亏 (W/F/L)</label>
+            <input type="number" id="theirVal" placeholder="例如 20000000000" min="0" step="1000000">
+            <div class="trade-verdict v-fair" id="tradeVerdict">在上方输入对方出价即可判定 Win / Fair / Lose</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+    <section class="card">
+      <h2>热门作物与突变专题（英文原版详表）</h2>
+      <div class="cross-links"><a href="../all-mutations-multipliers.html">全 16 种突变倍率总表</a><a href="../best-high-value-crops.html">高价值作物梯度榜</a><a href="../candy-blossom-value-calculator.html">Candy Blossom 价值计算</a><a href="../bone-blossom-value-calculator.html">Bone Blossom 价值计算</a><a href="../moon-blossom-value-calculator.html">Moon Blossom 价值计算</a><a href="../dragon-pepper-value-calculator.html">Dragon Pepper 价值计算</a><a href="../sunflower-value-calculator.html">Sunflower 价值计算</a><a href="../beanstalk-value-calculator.html">Beanstalk 价值计算</a></div>
+    </section>
+      <section class="matrix-family-card" data-matrix-family="1" aria-label="Related Tools">
+      <h2>🎮 更多免费 Roblox 爆款工具与计算器</h2>
+      <div class="matrix-family-links">
+        <a href="https://acfun233333-boop.github.io/roblox-the-forge-calc/zh/" data-matrix-link="1">🔥 The Forge 矿石与30%词条计算</a>
+        <a href="https://acfun233333-boop.github.io/blox-fruits-trade-calculator/zh/" data-matrix-link="1">🍇 Blox Fruits 交易胜负计算器</a>
+        <a href="https://acfun233333-boop.github.io/robux-tax-calculator/zh/" data-matrix-link="1">💎 Robux 30%税率与DevEx换算</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><div>&copy; 2026 Grow a Garden Fan Calculator.</div><div><a href="../index.html">English</a> · <a href="../privacy.html">隐私政策</a></div></div></footer>
+  <script src="../calc.js"></script>
+<script data-matrix-ga="1">
+(function(){
+  if (window.__matrixGaBound) return;
+  window.__matrixGaBound = true;
+  var siteSlug = (location.pathname.split('/').filter(Boolean)[0]) || 'root';
+  var lastToolTs = 0;
+  function sendEvt(name, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, Object.assign({ site_slug: siteSlug }, params || {}));
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      if (a.hasAttribute('data-matrix-link') || (href.indexOf('acfun233333-boop.github.io/') !== -1 && href.indexOf('/' + siteSlug + '/') === -1)) {
+        var m = href.match(/github\.io\/([^\/?#]+)/);
+        sendEvt('matrix_cross_click', { target_site: m ? m[1] : href, link_text: (a.textContent || '').trim().slice(0, 60) });
+      }
+      return;
+    }
+    var btn = e.target && e.target.closest ? e.target.closest('button, [role="button"]') : null;
+    if (!btn) return;
+    var label = ((btn.id || '') + ' ' + (btn.textContent || '')).toLowerCase();
+    if (/download|share|copy|png|export|certificate|challenge|导出|下载|分享|复制|证书/.test(label)) {
+      sendEvt('share_or_download', { action_label: (btn.id || btn.textContent || '').trim().slice(0, 60) });
+    } else {
+      var now = Date.now();
+      if (now - lastToolTs > 4000) {
+        lastToolTs = now;
+        sendEvt('tool_use', { action_label: (btn.id || btn.textContent || '').trim().slice(0, 60) });
+      }
+    }
+  }, { passive: true });
+  document.addEventListener('change', function(e) {
+    var el = e.target;
+    if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+    var now = Date.now();
+    if (now - lastToolTs > 4000) {
+      lastToolTs = now;
+      sendEvt('tool_use', { action_label: (el.id || el.name || el.tagName).slice(0, 60) });
+    }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
