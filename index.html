@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow a Garden Calculator — Roblox Mutation Stack, Crop Value &amp; Trade W/F/L</title>
+  <meta name="description" content="Free Roblox Grow a Garden Mutation &amp; Crop Value Calculator! Compute exact Sheckles for Candy Blossom, Bone Blossom, Moon Blossom &amp; 18+ crops with Rainbow (50x), Shocked (100x), Celestial (120x), Disco (125x), and Voidtouched (135x) stacks plus Win/Fair/Lose trade checker.">
+  <meta name="keywords" content="grow a garden calculator, roblox grow a garden mutation calculator, candy blossom value calculator, grow a garden trade calculator win fair lose, shocked celestial rainbow multiplier">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/">
+  <meta property="og:title" content="Roblox Grow a Garden Mutation &amp; Value Calculator (W/F/L Trade Checker)">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/assets/og-image.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does mutation stacking work in Roblox Grow a Garden?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Your crop's final Sheckles value multiplies Base Crop Value × (Weight / Base Weight)^2 × Variant Multiplier (Gold 20x or Rainbow 50x) × (1 + sum of each environmental mutation multiplier minus 1)." }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the highest value mutations in Grow a Garden?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The top environmental multipliers are Voidtouched (135x), Disco (125x), Celestial (120x), Shocked (100x), and Zombified (25x). Stacking them with Rainbow (50x) creates 20,000x+ total multipliers." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">🌱 Grow a Garden Calc <span class="badge">Mutation Solver</span></a>
+      <nav class="nav">
+        <a href="index.html" class="active">Value Calculator</a>
+        <a href="all-mutations-multipliers.html">All Mutations Table</a>
+        <a href="best-high-value-crops.html">Top Crops Tier List</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="shell">
+      <h1>Roblox Grow a Garden Mutation &amp; Crop Value Calculator</h1>
+      <p class="bluf">
+        <strong>This free Grow a Garden calculator computes exact Sheckles values across 18 top crops, 3 variants (Normal 1x, Gold 20x, Rainbow 50x), and 14 stackable mutations</strong> (up to Voidtouched 135x, Disco 125x, Celestial 120x, and Shocked 100x) using the official squared-weight &amp; additive-environment formula, with a built-in Win/Fair/Lose trade checker.
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>1. Crop, Weight &amp; Stacked Mutations</h2>
+          <div style="margin-bottom:12px;">
+            <label class="lbl" for="cropSelect">Select Crop</label>
+            <select id="cropSelect"></select>
+          </div>
+          <div class="row-2">
+            <div><label class="lbl" for="weightInput">Crop Weight (kg)</label><input type="number" id="weightInput" step="0.1" min="0.1" value="12"></div>
+            <div><label class="lbl" for="qtyInput">Quantity</label><input type="number" id="qtyInput" step="1" min="1" value="1"></div>
+          </div>
+
+          <label class="lbl">Growth Variant (Multiplicative)</label>
+          <div class="var-row">
+            <button type="button" class="vbtn" data-mult="1">Normal (1x)</button>
+            <button type="button" class="vbtn" data-mult="20">✨ Gold (20x)</button>
+            <button type="button" class="vbtn active" data-mult="50">🌈 Rainbow (50x)</button>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <label class="lbl" style="margin:0;">Environmental Mutations (Stackable)</label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-mini" id="btnMaxStack">⚡ God Stack</button>
+              <button type="button" class="btn-mini" id="btnClearMuts">Clear</button>
+            </div>
+          </div>
+          <div class="mut-grid" id="mutGrid"></div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Exact Sheckles Value &amp; Trade Checker</h2>
+          <div class="result-big">
+            <div class="res-lbl">Estimated Crop Value</div>
+            <div class="res-val" id="finalVal">17.6B Sheckles</div>
+            <div class="res-sub" id="multSub">Variant 50x × Env 220x</div>
+          </div>
+
+          <div class="trade-box">
+            <label class="lbl" for="theirVal">Quick Trade W/F/L Check (Enter Their Offer in Sheckles)</label>
+            <input type="number" id="theirVal" placeholder="e.g. 20000000000" min="0" step="1000000">
+            <div class="trade-verdict v-fair" id="tradeVerdict">Enter their offered Sheckles value above to check Win / Fair / Lose</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Adsterra Native Banner -->
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+
+    <!-- Static HTML Multiplier Reference Table (100% readable by Google & AI Crawlers) -->
+    <section class="card">
+      <h2>Grow a Garden All Mutation Multipliers Quick Table</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mutation</th><th>Type</th><th>Multiplier</th><th>How to Get</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Voidtouched</strong></td><td>Environmental</td><td>135x</td><td>Black Hole / Admin Space Event</td></tr>
+            <tr><td><strong>Disco</strong></td><td>Environmental</td><td>125x</td><td>Special Disco Admin Weather Event</td></tr>
+            <tr><td><strong>Celestial</strong></td><td>Environmental</td><td>120x</td><td>Meteor Shower Night Event</td></tr>
+            <tr><td><strong>Shocked</strong></td><td>Environmental</td><td>100x</td><td>Lightning Strike during Thunderstorm (use Lightning Rod!)</td></tr>
+            <tr><td><strong>Rainbow</strong></td><td>Growth Variant</td><td>50x (Multiplies total!)</td><td>Ultra-rare natural spawn / Butterfly pet</td></tr>
+            <tr><td><strong>Zombified</strong></td><td>Environmental</td><td>25x</td><td>Chicken Zombie pet passive ability</td></tr>
+            <tr><td><strong>Gold</strong></td><td>Growth Variant</td><td>20x (Multiplies total!)</td><td>Rare natural spawn / Dragonfly pet</td></tr>
+            <tr><td><strong>Frozen</strong></td><td>Environmental</td><td>10x</td><td>Wet + Chilled combined during Frost weather</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px;"><a href="all-mutations-multipliers.html">View Complete 16-Mutation Multiplier Table →</a> &nbsp;|&nbsp; <a href="best-high-value-crops.html">View Top High-Value Crops Tier List →</a></p>
+    </section>
+
+    <section class="cross-strip">
+      <strong style="color:#fff;font-size:1.05rem;">🎮 More Free Game Calculators, Quizzes &amp; Browser Games</strong>
+      <div class="cross-links">
+        <a href="https://acfun233333-boop.github.io/roblox-the-forge-calc/">🔥 Roblox The Forge Ore Calculator</a>
+        <a href="https://acfun233333-boop.github.io/minecraft-anvil-order/">⚒️ Minecraft Anvil Order Solver</a>
+        <a href="https://acfun233333-boop.github.io/snowman-smash/">☃️ Snowman Smash (3 Holiday Games)</a>
+        <a href="https://acfun233333-boop.github.io/nice-or-naughty-test/">🎅 2026 Nice or Naughty Test</a>
+        <a href="https://acfun233333-boop.github.io/krillion-practice/">🦐 Krillion 25s Trivia</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Grow a Garden Fan Calculator. Unofficial Roblox fan utility.</div>
+      <div><a href="about.html">About</a> · <a href="privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+  <script src="calc.js"></script>
+</body>
+</html>
