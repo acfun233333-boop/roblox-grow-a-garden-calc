@@ -108,8 +108,16 @@
     o.value = c.id; o.textContent = `${c.name} (Base: ${fmt(c.baseVal)} ¢ / ${c.baseKg}kg)`;
     elCrop.appendChild(o);
   });
-  elCrop.value = 'candy_blossom';
-  elWeight.value = '12';
+  const params = new URLSearchParams(window.location.search);
+  const qCrop = params.get('crop');
+  const qKg = parseFloat(params.get('kg'));
+  const qMuts = params.get('muts');
+  const matchedCrop = CROPS.find(c => c.id === qCrop);
+  elCrop.value = matchedCrop ? matchedCrop.id : 'candy_blossom';
+  elWeight.value = (!isNaN(qKg) && qKg > 0) ? String(qKg) : (matchedCrop ? String(matchedCrop.baseKg * 4) : '12');
+  if (qMuts) {
+    activeMuts = new Set(qMuts.split(',').filter(id => MUTATIONS.some(m => m.id === id)));
+  }
 
   // Populate mutations
   function renderMuts() {
